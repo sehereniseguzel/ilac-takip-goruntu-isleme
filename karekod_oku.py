@@ -1,3 +1,4 @@
+import csv
 import glob
 import os
 import re
@@ -18,6 +19,13 @@ def skt_al(alanlar):
         yy, mm = a[:2], int(a[2:4])
         if 1 <= mm <= 12:
             return f"{mm:02d}/20{yy}"
+    return None
+
+def ilac_adi_bul(gtin):
+    with open('ilaclar.csv', encoding='utf-8-sig') as f:
+        for satir in csv.DictReader(f):
+            if satir['gtin'] == gtin:
+                return satir['ad']
     return None
 
 
@@ -46,6 +54,5 @@ for yol in sorted(glob.glob('fotolar/*_karekod.jpg')):
         print(f"{ad}: karekod okunamadi")
         continue
     alanlar = gs1_ayir(metin)
-    print(f"{ad}: SKT = {skt_al(alanlar)}")
-    print(f"   ham: {metin!r}")
-    print(f"   alanlar: {alanlar}")
+    ilac = ilac_adi_bul(alanlar.get('01', ''))
+    print(f"{ad}: {ilac or 'ilaç tabloda yok'} | SKT = {skt_al(alanlar)} | parti = {alanlar.get('10')}")
