@@ -4,6 +4,8 @@ from fastapi import FastAPI, File, UploadFile
 
 from okuyucu import karekoddan_oku
 
+from skt_ocr import skt_yazidan_oku
+
 app = FastAPI()
 
 
@@ -23,3 +25,10 @@ async def karekod(dosya: UploadFile = File(...)):
     if img is None:
         return {"durum": "okunamadi", "neden": "gecersiz goruntu"}
     return karekoddan_oku(img)
+
+@app.post("/skt")
+async def skt(dosya: UploadFile = File(...)):
+    img = await goruntuyu_coz(dosya)
+    if img is None:
+        return {"durum": "okunamadi", "neden": "gecersiz goruntu"}
+    return skt_yazidan_oku(img)
