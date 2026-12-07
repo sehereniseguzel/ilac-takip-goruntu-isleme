@@ -1,0 +1,7 @@
+easyocr
+opencv-python
+numpy
+zxing-cpp
+fastapi
+uvicorn
+python-multipart
