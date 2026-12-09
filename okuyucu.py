@@ -43,14 +43,22 @@ def karekod_metni_oku(img):
         _, otsu = cv2.threshold(buyuk, 0, 255,
                                 cv2.THRESH_BINARY + cv2.THRESH_OTSU)
         varyantlar += [buyuk, otsu]
-    for im in varyantlar:
-        im = cv2.copyMakeBorder(im, 40, 40, 40, 40,
-                                cv2.BORDER_CONSTANT, value=(255, 255, 255))
-        for r in zxingcpp.read_barcodes(im):
-            if r.format == zxingcpp.BarcodeFormat.DataMatrix:
-                return r.text
+        h, w = gri.shape[:2]
+    for bolme in (2, 3):
+        kh, kw = h // bolme, w // bolme
+        for i in range(bolme):
+            for j in range(bolme):
+                y1, x1 = max(0, i * kh - kh // 3), max(0, j * kw - kw // 3)
+                y2 = min(h, (i + 1) * kh + kh // 3)
+                x2 = min(w, (j + 1) * kw + kw // 3)
+                parca = cv2.resize(gri[y1:y2, x1:x2], None, fx=2, fy=2,
+                                   interpolation=cv2.INTER_CUBIC)
+                parca = cv2.copyMakeBorder(parca, 40, 40, 40, 40,
+                                           cv2.BORDER_CONSTANT, value=255)
+                for r in zxingcpp.read_barcodes(parca):
+                    if r.format == zxingcpp.BarcodeFormat.DataMatrix:
+                        return r.text
     return None
-
 
 def karekoddan_oku(img):
     """Karekodu okur, kontrollerden geçirir, sonucu sözlük olarak döndürür."""
