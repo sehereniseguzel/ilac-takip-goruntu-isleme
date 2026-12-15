@@ -61,3 +61,14 @@ def ilac_adi_kaydet(veri: IlacAdi):
     with open('ilaclar.csv', 'a', encoding='utf-8', newline='') as f:
         csv.writer(f).writerow([gtin, ad])
     return {"durum": "kaydedildi", "gtin": gtin, "ad": ad}
+
+
+@app.get("/ilac-adi/{gtin}")
+def ilac_adi_getir(gtin: str):
+    gtin = gtin.strip()
+    if not gtin_gecerli(gtin):
+        return {"durum": "hata", "neden": "urun numarasi gecersiz"}
+    ad = ilac_adi_bul(gtin)
+    if ad:
+        return {"durum": "bulundu", "ad": ad}
+    return {"durum": "yok"}
