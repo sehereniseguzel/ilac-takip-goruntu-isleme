@@ -93,4 +93,4 @@ Tarayıcıda `http://127.0.0.1:8000/docs` adresi, telefon olmadan fotoğraf yük
 - `ilaclar.csv`: ürün numarası ve ilaç adı tablosu (kullanıldıkça öğrenir)
 - `degerlendirme.py`: test fotoğraflarıyla başarı ölçümü, sonucu `sonuclar.md` dosyasına yazar
 - `fotolar/`: test fotoğrafları (ilaç kutuları)
-- `denemeler/`: yöntem karşılaştırmaları ve denemeler (`ocr_deneme.py`, `on_isleme.py`, `skt_bolge.py`, `karekod_oku.py`, `hata_analizi.py`)v
+- `denemeler/`: yöntem karşılaştırmaları ve denemeler (`ocr_deneme.py`, `on_isleme.py`, `skt_bolge.py`, `karekod_oku.py`, `hata_analizi.py`)

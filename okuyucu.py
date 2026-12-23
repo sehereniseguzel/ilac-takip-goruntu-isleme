@@ -36,14 +36,27 @@ def ilac_adi_bul(gtin, dosya='ilaclar.csv'):
 
 def karekod_metni_oku(img):
     gri = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    h, w = gri.shape[:2]
+
     varyantlar = [img, gri]
-    for olcek in (2, 3, 4):
-        buyuk = cv2.resize(gri, None, fx=olcek, fy=olcek,
-                           interpolation=cv2.INTER_CUBIC)
-        _, otsu = cv2.threshold(buyuk, 0, 255,
-                                cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-        varyantlar += [buyuk, otsu]
-        h, w = gri.shape[:2]
+    for kucuk in (0.5, 0.35, 0.25):
+        varyantlar.append(cv2.resize(gri, None, fx=kucuk, fy=kucuk,
+                                     interpolation=cv2.INTER_AREA))
+    if max(h, w) < 2000:
+        for olcek in (2, 3, 4):
+            buyuk = cv2.resize(gri, None, fx=olcek, fy=olcek,
+                               interpolation=cv2.INTER_CUBIC)
+            _, otsu = cv2.threshold(buyuk, 0, 255,
+                                    cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+            varyantlar += [buyuk, otsu]
+
+    for im in varyantlar:
+        im = cv2.copyMakeBorder(im, 40, 40, 40, 40,
+                                cv2.BORDER_CONSTANT, value=(255, 255, 255))
+        for r in zxingcpp.read_barcodes(im):
+            if r.format == zxingcpp.BarcodeFormat.DataMatrix:
+                return r.text
+
     for bolme in (2, 3):
         kh, kw = h // bolme, w // bolme
         for i in range(bolme):

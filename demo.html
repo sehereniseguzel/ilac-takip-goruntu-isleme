@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İlaç Takip - Görüntü İşleme Demo</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #F6F8F1; color: #1B2418; font-family: "Segoe UI", system-ui, sans-serif; }
+.kap { max-width: 640px; margin: 0 auto; min-height: 100vh; }
+.ust { background: linear-gradient(135deg, #6B8A58, #587748); color: #fff; padding: 22px 24px 56px; }
+.marka { display: flex; align-items: center; gap: 12px; }
+.logo { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; }
+.marka b { font-size: 17px; display: block; }
+.marka span { font-size: 12px; color: #E3ECD8; }
+h1 { font-size: 24px; margin: 20px 0 4px; font-weight: 600; }
+.alt { font-size: 14px; color: #E3ECD8; margin: 0; }
+.icerik { padding: 0 18px 28px; margin-top: -34px; }
+.kart { background: #fff; border: 1px solid #DEE5D3; border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+.sekmeler { display: flex; gap: 8px; margin-bottom: 14px; }
+.sekme { flex: 1; padding: 11px; border-radius: 12px; border: 1px solid #557F3B; background: #fff; color: #557F3B; font-size: 15px; cursor: pointer; font-family: inherit; }
+.sekme.aktif { background: #557F3B; color: #fff; font-weight: 600; }
+.alan { border: 2px dashed #BFD0AE; border-radius: 14px; background: #F6F8F1; min-height: 150px; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 14px; overflow: hidden; }
+.alan img, .alan video { max-width: 100%; max-height: 300px; border-radius: 8px; }
+.soluk { color: #5C6857; font-size: 13px; }
+.dugmeler { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.dugme { flex: 1; min-width: 130px; padding: 13px; border-radius: 14px; border: 1px solid #557F3B; background: #fff; color: #557F3B; font-size: 15px; cursor: pointer; font-family: inherit; }
+.dugme.ana { background: #557F3B; color: #fff; font-weight: 600; }
+.baslik-satir { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.etiket { font-size: 12px; color: #5C6857; }
+.buyuk { font-size: 20px; font-weight: 600; }
+.rozet { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.yesil { background: #D6F5E1; color: #0B6B37; }
+.sari { background: #FFF1D6; color: #7A4A00; }
+.kirmizi { background: #FFE4E1; color: #8A1F14; }
+.bilgi { display: flex; gap: 28px; margin-top: 14px; flex-wrap: wrap; }
+.bilgi div div:last-child { font-size: 16px; }
+.kutu { border-radius: 12px; padding: 11px 13px; margin-top: 14px; font-size: 14px; }
+.kutu b { display: block; font-size: 15px; }
+.kutu.yesil-k { background: #EAF1DC; }
+.kutu.kirmizi-k { background: #FFE4E1; border: 1px solid #F4B2AA; color: #8A1F14; }
+.kutu.sari-k { background: #FFF1D6; border: 1px solid #F5D08A; color: #7A4A00; }
+.yontemler { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.yontem { background: #EAF1DC; color: #2F4A1F; border-radius: 8px; padding: 5px 10px; font-size: 13px; }
+details { margin-top: 12px; }
+summary { cursor: pointer; color: #5C6857; font-size: 13px; }
+pre { background: #F6F8F1; border: 1px solid #DEE5D3; border-radius: 10px; padding: 10px; font-size: 12px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="kap">
+  <div class="ust">
+    <div class="marka">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 9v6M9 12h6"/></svg>
+      </div>
+      <div><b>İlaç Takip</b><span>Görüntü işleme servisi · demo</span></div>
+    </div>
+    <h1>Fotoğraftan ilaç bilgisi oku</h1>
+    <p class="alt">Bir fotoğraf seçin ya da kamerayla çekin, sunucu okusun</p>
+  </div>
+
+  <div class="icerik">
+    <div class="kart">
+      <div class="sekmeler">
+        <button class="sekme aktif" id="sekme-karekod" onclick="modSec('karekod')">Karekod oku</button>
+        <button class="sekme" id="sekme-skt" onclick="modSec('skt')">SKT yazısı oku</button>
+      </div>
+      <div class="alan" id="alan">
+        <div style="font-size:15px;">Henüz fotoğraf seçilmedi</div>
+        <div class="soluk">Seçilen fotoğrafın önizlemesi burada görünür</div>
+      </div>
+      <input type="file" id="dosya" accept="image/*" style="display:none">
+      <div class="dugmeler">
+        <button class="dugme" onclick="document.getElementById('dosya').click()">Fotoğraf seç</button>
+        <button class="dugme" id="kamDugme" onclick="kamera()">Kamera ile çek</button>
+        <button class="dugme ana" id="okuDugme" onclick="oku()">Oku</button>
+      </div>
+    </div>
+    <div id="sonuc"></div>
+  </div>
+</div>
+
+<script>
+var mod = 'karekod';
+var secilen = null;
+var onizUrl = null;
+var akim = null;
+
+function el(tag, sinif, metin) {
+  var e = document.createElement(tag);
+  if (sinif) e.className = sinif;
+  if (metin !== undefined && metin !== null) e.textContent = metin;
+  return e;
+}
+
+function alanSifirla() {
+  document.getElementById('alan').innerHTML = '<div style="font-size:15px;">Henüz fotoğraf seçilmedi</div><div class="soluk">Seçilen fotoğrafın önizlemesi burada görünür</div>';
+}
+
+function modSec(m) {
+  mod = m;
+  document.getElementById('sekme-karekod').className = 'sekme' + (m === 'karekod' ? ' aktif' : '');
+  document.getElementById('sekme-skt').className = 'sekme' + (m === 'skt' ? ' aktif' : '');
+  kameraKapat();
+  secilen = null;
+  document.getElementById('dosya').value = '';
+  alanSifirla();
+  document.getElementById('sonuc').innerHTML = '';
+}
+
+function onizlemeGoster(f) {
+  if (onizUrl) URL.revokeObjectURL(onizUrl);
+  onizUrl = URL.createObjectURL(f);
+  var alan = document.getElementById('alan');
+  alan.innerHTML = '';
+  var img = document.createElement('img');
+  img.src = onizUrl;
+  alan.appendChild(img);
+  alan.appendChild(el('div', 'soluk', f.name));
+  document.getElementById('sonuc').innerHTML = '';
+}
+
+function kameraKapat() {
+  if (akim) {
+    akim.getTracks().forEach(function (t) { t.stop(); });
+    akim = null;
+  }
+  document.getElementById('kamDugme').textContent = 'Kamera ile çek';
+}
+
+document.getElementById('dosya').addEventListener('change', function (e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  kameraKapat();
+  secilen = f;
+  onizlemeGoster(f);
+});
+
+function hataKarti(baslik, metin) {
+  var sonuc = document.getElementById('sonuc');
+  sonuc.innerHTML = '';
+  var k = el('div', 'kart');
+  k.appendChild(kutu('kirmizi-k', baslik, metin));
+  sonuc.appendChild(k);
+}
+
+async function kamera() {
+  if (akim) {
+    var v = document.getElementById('video');
+    var c = document.createElement('canvas');
+    c.width = v.videoWidth;
+    c.height = v.videoHeight;
+    c.getContext('2d').drawImage(v, 0, 0);
+    c.toBlob(function (b) {
+      secilen = new File([b], 'kamera.jpg', { type: 'image/jpeg' });
+      kameraKapat();
+      onizlemeGoster(secilen);
+    }, 'image/jpeg', 0.95);
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    hataKarti('Kamera açılamadı', 'Kamera sadece bilgisayarda http://127.0.0.1:8000/demo adresinde çalışır.');
+    return;
+  }
+  try {
+    akim = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1920 }, height: { ideal: 1080 } } });
+  } catch (e) {
+    hataKarti('Kamera açılamadı', 'Tarayıcının kamera iznini kontrol edin. ' + String(e));
+    return;
+  }
+  document.getElementById('sonuc').innerHTML = '';
+  var alan = document.getElementById('alan');
+  alan.innerHTML = '';
+  var v2 = document.createElement('video');
+  v2.id = 'video';
+  v2.autoplay = true;
+  v2.muted = true;
+  v2.playsInline = true;
+  v2.srcObject = akim;
+  alan.appendChild(v2);
+  alan.appendChild(el('div', 'soluk', 'Kutuyu kameraya yaklaştırıp "Fotoğrafı çek" düğmesine basın'));
+  document.getElementById('kamDugme').textContent = 'Fotoğrafı çek';
+}
+
+function kalanAy(skt) {
+  var s = String(skt || '');
+  var m = s.match(/(\d{1,2})\s*[\/.\-]\s*(\d{4})/);
+  var ay, yil;
+  if (m) { ay = +m[1]; yil = +m[2]; }
+  else {
+    m = s.match(/(\d{4})\s*[\/.\-]\s*(\d{1,2})/);
+    if (!m) return null;
+    yil = +m[1]; ay = +m[2];
+  }
+  var b = new Date();
+  return (yil * 12 + ay) - (b.getFullYear() * 12 + b.getMonth() + 1);
+}
+
+function rozet(skt) {
+  var k = kalanAy(skt);
+  if (k === null) return null;
+  if (k <= 0) return el('span', 'rozet kirmizi', 'SKT geçmiş');
+  if (k < 3) return el('span', 'rozet kirmizi', k + ' ay kaldı');
+  if (k < 6) return el('span', 'rozet sari', k + ' ay kaldı');
+  return el('span', 'rozet yesil', k + ' ay kaldı');
+}
+
+function kutu(sinif, baslik, metin) {
+  var k = el('div', 'kutu ' + sinif);
+  k.appendChild(el('b', null, baslik));
+  if (metin) k.appendChild(el('span', null, metin));
+  return k;
+}
+
+function bilgiSatiri(etiket, deger) {
+  var d = el('div');
+  d.appendChild(el('div', 'etiket', etiket));
+  d.appendChild(el('div', null, deger));
+  return d;
+}
+
+function yontemleriYaz(kart, y) {
+  if (!y) return;
+  var liste = [];
+  if (Array.isArray(y)) {
+    y.forEach(function (x) { liste.push(typeof x === 'string' ? x : JSON.stringify(x)); });
+  } else if (typeof y === 'object') {
+    Object.keys(y).forEach(function (k) { liste.push(k + ': ' + (typeof y[k] === 'string' ? y[k] : JSON.stringify(y[k]))); });
+  } else {
+    liste.push(String(y));
+  }
+  if (!liste.length) return;
+  kart.appendChild(el('div', 'etiket', 'Oy veren yöntemler'));
+  var kap = el('div', 'yontemler');
+  liste.forEach(function (x) { kap.appendChild(el('span', 'yontem', x)); });
+  kart.appendChild(kap);
+}
+
+function hamYaz(kart, s) {
+  var d = document.createElement('details');
+  d.appendChild(el('summary', null, 'Sunucunun ham cevabı (JSON)'));
+  d.appendChild(el('pre', null, JSON.stringify(s, null, 2)));
+  kart.appendChild(d);
+}
+
+function karekodGoster(s) {
+  var kart = el('div', 'kart');
+  var basarili = s.durum !== 'okunamadi' && s.durum !== 'hata' && s.skt;
+  if (!basarili) {
+    kart.appendChild(kutu('kirmizi-k', 'Karekod okunamadı', s.neden || 'Fotoğrafta okunabilir bir karekod bulunamadı.'));
+    hamYaz(kart, s);
+    return kart;
+  }
+  var ust = el('div', 'baslik-satir');
+  var sol = el('div');
+  sol.appendChild(el('div', 'etiket', 'İlaç adı'));
+  sol.appendChild(el('div', 'buyuk', s.ad ? s.ad : 'Tabloda yok'));
+  ust.appendChild(sol);
+  var r = rozet(s.skt);
+  if (r) ust.appendChild(r);
+  kart.appendChild(ust);
+  var bilgi = el('div', 'bilgi');
+  bilgi.appendChild(bilgiSatiri('SKT', s.skt));
+  bilgi.appendChild(bilgiSatiri('Parti no', s.parti || '-'));
+  if (s.gtin) bilgi.appendChild(bilgiSatiri('Ürün numarası (GTIN)', s.gtin));
+  kart.appendChild(bilgi);
+  kart.appendChild(kutu('yesil-k', 'Karekod okundu', s.ad ? '' : 'Ürün numarası ilaç tablosunda yok, uygulamada ad elle yazılır.'));
+  hamYaz(kart, s);
+  return kart;
+}
+
+function sktGoster(s) {
+  var kart = el('div', 'kart');
+  var basarili = s.durum === 'okundu' || (s.durum !== 'okunamadi' && s.durum !== 'hata' && s.skt);
+  if (!basarili) {
+    kart.appendChild(kutu('kirmizi-k', 'Okunamadı, tahmin yürütülmedi', 'En az iki yöntem aynı geçerli tarihi bulmalı. Bulamazsa sistem uydurmaz.'));
+    yontemleriYaz(kart, s.yontemler);
+    hamYaz(kart, s);
+    return kart;
+  }
+  var ust = el('div', 'baslik-satir');
+  var sol = el('div');
+  sol.appendChild(el('div', 'etiket', 'Son kullanma tarihi'));
+  sol.appendChild(el('div', 'buyuk', s.skt));
+  ust.appendChild(sol);
+  var r = rozet(s.skt);
+  if (r) ust.appendChild(r);
+  kart.appendChild(ust);
+  kart.appendChild(kutu('yesil-k', 'SKT yazısı okundu', 'En az iki yöntem aynı tarihi buldu.'));
+  yontemleriYaz(kart, s.yontemler);
+  hamYaz(kart, s);
+  return kart;
+}
+
+async function oku() {
+  var sonuc = document.getElementById('sonuc');
+  sonuc.innerHTML = '';
+  if (akim) {
+    var u0 = el('div', 'kart');
+    u0.appendChild(kutu('sari-k', 'Önce fotoğrafı çekin', '"Fotoğrafı çek" düğmesine basın, sonra Oku.'));
+    sonuc.appendChild(u0);
+    return;
+  }
+  if (!secilen) {
+    var uyari = el('div', 'kart');
+    uyari.appendChild(kutu('sari-k', 'Önce bir fotoğraf seçin', ''));
+    sonuc.appendChild(uyari);
+    return;
+  }
+  var bekle = el('div', 'kart');
+  bekle.appendChild(kutu('yesil-k', 'Okunuyor...', 'İlk okumada model yüklendiği için birkaç saniye sürebilir.'));
+  sonuc.appendChild(bekle);
+  try {
+    var fd = new FormData();
+    fd.append('dosya', secilen);
+    var cevap = await fetch('/' + mod, { method: 'POST', body: fd });
+    var s = await cevap.json();
+    sonuc.innerHTML = '';
+    sonuc.appendChild(mod === 'karekod' ? karekodGoster(s) : sktGoster(s));
+  } catch (e) {
+    hataKarti('Sunucuya ulaşılamadı', String(e));
+  }
+}
+</script>
+</body>
+</html>

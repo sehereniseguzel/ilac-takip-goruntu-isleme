@@ -72,3 +72,10 @@ def ilac_adi_getir(gtin: str):
     if ad:
         return {"durum": "bulundu", "ad": ad}
     return {"durum": "yok"}
+
+@app.get("/demo")
+def demo_sayfasi():
+    import os
+    from fastapi.responses import FileResponse
+    yol = os.path.join(os.path.dirname(os.path.abspath(__file__)), "demo.html")
+    return FileResponse(yol)
