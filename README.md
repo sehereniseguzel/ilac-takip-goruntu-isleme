@@ -15,6 +15,16 @@ Telefon kutunun fotoğrafını sunucuya gönderir. Sunucu şu sırayla dener:
 2. **SKT yazısı:** Karekod okunamazsa kullanıcı SKT'nin yazılı olduğu yüzü çeker. Fotoğraf birden fazla yöntemle işlenip OCR ile okunur.
 3. **Elle giriş:** İkisi de olmazsa uygulamada kullanıcı tarihi elle girer. Sistem emin olamadığı bilgiyi uydurmaz.
 
+## Demo sayfası
+
+Sunucu çalışırken tarayıcıda `http://127.0.0.1:8000/demo` adresi açılır. Sayfada bir fotoğraf seçilir ya da bilgisayarın kamerasıyla çekilir, sunucu okur ve sonucu gösterir. SKT yazısında hangi yöntemlerin oy verdiği ve okunamadığında sebebi de görünür.
+
+| Karekod okundu | SKT yazısı okundu | SKT yazısı reddedildi |
+|---|---|---|
+| ![Karekod okundu](gorseller/demo-karekod.png) | ![SKT yazısı okundu](gorseller/demo-skt-okundu.png) | ![SKT yazısı reddedildi](gorseller/demo-skt-reddedildi.png) |
+
+Üçüncü görüntüde sistem tarihi okuyamadığı için tahmin yürütmüyor, "okunamadı" diyor.
+
 ## Kullanılan yöntemler
 
 **Görüntü işleme (OpenCV):** gri tonlama, kontrast artırma (CLAHE), uyarlamalı eşikleme, fotoğrafı küçültme/büyütme, fotoğrafı parçalara bölüp her parçayı ayrı tarama.
@@ -54,6 +64,7 @@ Reddedilen iki kutuda (kabartma baskı ve alışılmadık rakam biçimi) sistem 
 - Karekod fotoğrafın çok küçük bir parçasıysa ve çözünürlük yüksekse bazı çekimlerde okunmayabilir. Bu durumda uygulama kullanıcıyı SKT yazısı ya da elle girişe yönlendirir.
 - Kabartma (renksiz) baskı yazı okumada başarısız olabilir.
 - İlaç adı karekodda yoktur, ürün numarasından yerel tabloyla bulunur. Tabloda olmayan ilaçlarda kullanıcı adı yazar ve tablo bunu öğrenir.
+- Demo sayfasındaki kamera düğmesi bilgisayarın web kamerasını kullanır. Web kameraları düşük çözünürlükte olduğu için küçük karekodlar okunmayabilir, bu durumda hazır fotoğraflar seçilir.
 
 ## Mobil uygulama
 
@@ -72,14 +83,15 @@ pip install -r requirements.txt
 python -m uvicorn sunucu:app --host 0.0.0.0 --port 8000
 ```
 
-Windows'ta `sunucu_baslat.bat` dosyasına çift tıklamak da sunucuyu başlatır ve bilgisayarın IP adresini ekrana yazar. Mobil uygulamadaki adres kutusuna `http://IP:8000` yazılır. Telefon ve bilgisayar aynı ağda olmalıdır (en güvenlisi telefonun hotspot'u).
+Windows'ta `sunucu_baslat.bat` dosyasına çift tıklamak da sunucuyu başlatır ve bilgisayarın IP adreslerini ekrana yazar. Birden fazla adres çıkarsa gerçek ağ adresi, `172.30.160.1` gibi sanal ağ kartı olmayandır. Mobil uygulamadaki adres kutusuna `http://IP:8000` yazılır. Telefon ve bilgisayar aynı ağda olmalıdır (en güvenlisi telefonun hotspot'u).
 
-Tarayıcıda `http://127.0.0.1:8000/docs` adresi, telefon olmadan fotoğraf yükleyip sunucuyu denemeye yarar.
+Tarayıcıda `http://127.0.0.1:8000/demo` adresi demo sayfasını, `http://127.0.0.1:8000/docs` adresi ise sunucunun otomatik oluşturulan test sayfasını açar.
 
 ## Sunucu uçları
 
 | Uç | Ne yapar |
 |---|---|
+| `GET /demo` | Demo sayfasını açar |
 | `POST /karekod` | Karekod fotoğrafını okur. Dönen: durum, gtin, ad, skt, parti |
 | `POST /skt` | SKT yazısı fotoğrafını okur. Dönen: durum, skt, yontemler |
 | `GET /ilac-adi/{gtin}` | Ürün numarasına göre ilaç adını döndürür (canlı taramada kullanılır). Dönen: durum, ad |
@@ -90,7 +102,9 @@ Tarayıcıda `http://127.0.0.1:8000/docs` adresi, telefon olmadan fotoğraf yük
 - `sunucu.py`: FastAPI sunucusu
 - `okuyucu.py`: karekod okuma ve kontroller
 - `skt_ocr.py`: SKT yazısı okuma ve oylama
+- `demo.html`: tarayıcıda açılan demo sayfası
 - `ilaclar.csv`: ürün numarası ve ilaç adı tablosu (kullanıldıkça öğrenir)
 - `degerlendirme.py`: test fotoğraflarıyla başarı ölçümü, sonucu `sonuclar.md` dosyasına yazar
 - `fotolar/`: test fotoğrafları (ilaç kutuları)
+- `gorseller/`: README görselleri
 - `denemeler/`: yöntem karşılaştırmaları ve denemeler (`ocr_deneme.py`, `on_isleme.py`, `skt_bolge.py`, `karekod_oku.py`, `hata_analizi.py`)
