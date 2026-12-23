@@ -12,22 +12,44 @@ Bu proje tek bir sistemin iki parçasından biridir:
 Telefon kutunun fotoğrafını sunucuya gönderir. Sunucu şu sırayla dener:
 
 1. **Karekod:** Kutudaki karekodu okur. İçinden ürün numarası, SKT ve parti numarası çıkar. Ürün numarası `ilaclar.csv` tablosunda aranır ve ilaç adı bulunur.
-2. **SKT yazısı:** Karekod okunamazsa kullanıcı SKT'nin yazılı olduğu yüzü çeker. Fotoğraf birden fazla yöntemle işlenip OCR ile okunur.
-3. **Elle giriş:** İkisi de olmazsa uygulamada kullanıcı tarihi elle girer. Sistem emin olamadığı bilgiyi uydurmaz.
+2. **İki seçenek:** Karekod okunamazsa kullanıcıya iki yol sunulur: karekodu yeniden çekmek ya da SKT yazısını okutmak.
+3. **SKT yazısı:** Kullanıcı SKT'nin yazılı olduğu yüzü çeker. Fotoğraf birden fazla yöntemle işlenip OCR ile okunur ve yöntemler oy verir.
+4. **Elle giriş:** Hiçbiri olmazsa uygulamada kullanıcı tarihi elle girer. Sistem emin olamadığı bilgiyi uydurmaz.
 
 ## Demo sayfası
 
-Sunucu çalışırken tarayıcıda `http://127.0.0.1:8000/demo` adresi açılır. Sayfada bir fotoğraf seçilir ya da bilgisayarın kamerasıyla çekilir, sunucu okur ve sonucu gösterir. SKT yazısında hangi yöntemlerin oy verdiği ve okunamadığında sebebi de görünür.
+Sunucu çalışırken tarayıcıda `http://127.0.0.1:8000/demo` adresi açılır. Sayfanın üstündeki menüde dört bölüm vardır:
+
+- **Oku:** Bir fotoğraf seçilir ya da bilgisayarın kamerasıyla çekilir, sunucu karekodu ya da SKT yazısını okur ve sonucu gösterir. SKT yazısında hangi yöntemlerin oy verdiği ve okunamadığında sebebi de görünür.
+- **İşlem adımları:** Seçilen fotoğrafın okunmadan önce geçtiği işlemler adım adım gösterilir. SKT yazısı için dört hâl (orijinal, gri tonlama, CLAHE, uyarlamalı eşik) ve her birinde OCR'ın okuduğu metin, karekod için tüm denemeler (küçültme, büyütme + Otsu eşik, parçalara bölme dahil) ve hangisinin karekodu bulduğu görünür.
+- **Test sonuçları:** 7 gerçek ilaç kutusunun ölçüm sonuçları.
+- **Nasıl çalışır:** Akış, kullanılan yöntemler, güvenilirlik kuralları, denenip bırakılanlar ve sınırlamalar.
+
+### Oku
 
 | Karekod okundu | SKT yazısı okundu | SKT yazısı reddedildi |
 |---|---|---|
-| ![Karekod okundu](gorseller/demo-karekod.png) | ![SKT yazısı okundu](gorseller/demo-skt-okundu.png) | ![SKT yazısı reddedildi](gorseller/demo-skt-reddedildi.png) |
+| ![Karekod okundu](gorseller/demo-oku-karekod.png) | ![SKT yazısı okundu](gorseller/demo-oku-skt-okundu.png) | ![SKT yazısı reddedildi](gorseller/demo-oku-skt-reddedildi.png) |
 
 Üçüncü görüntüde sistem tarihi okuyamadığı için tahmin yürütmüyor, "okunamadı" diyor.
 
+### İşlem adımları
+
+| Karekod adımları | SKT yazısı adımları | SKT yazısı adımları (reddedilen kutu) |
+|---|---|---|
+| ![Karekod adımları](gorseller/demo-islem-karekod.png) | ![SKT yazısı adımları](gorseller/demo-islem-skt.png) | ![Reddedilen kutunun adımları](gorseller/demo-islem-skt-reddedildi.png) |
+
+Karekod adımlarında her yöntemin görüntüsü, karekodu bulup bulmadığı ve süresi görünür. İlk okuyan yöntem işaretlenir (gerçek akış orada durur, demoda hepsi denenir). Üçüncü görüntüde dört yöntemin hiçbiri geçerli tarih bulamadığı için sistem "okunamadı" kararı verir.
+
+### Test sonuçları ve Nasıl çalışır
+
+| Test sonuçları | Nasıl çalışır |
+|---|---|
+| ![Test sonuçları](gorseller/demo-test-sonuclari.png) | ![Nasıl çalışır](gorseller/demo-nasil-calisir.png) |
+
 ## Kullanılan yöntemler
 
-**Görüntü işleme (OpenCV):** gri tonlama, kontrast artırma (CLAHE), uyarlamalı eşikleme, fotoğrafı küçültme/büyütme, fotoğrafı parçalara bölüp her parçayı ayrı tarama.
+**Görüntü işleme (OpenCV):** gri tonlama, kontrast artırma (CLAHE), uyarlamalı eşikleme, Otsu eşikleme, fotoğrafı küçültme/büyütme, fotoğrafı parçalara bölüp her parçayı ayrı tarama.
 
 **Hazır modeller ve kütüphaneler:**
 
@@ -48,7 +70,7 @@ Sunucu çalışırken tarayıcıda `http://127.0.0.1:8000/demo` adresi açılır
 
 ## Test sonuçları
 
-Gerçek ilaç kutuları fotoğraflanıp `degerlendirme.py` ile ölçüldü. Karekod 7 kutuda, SKT yazısı fotoğrafı olan 6 kutuda denendi. SKT yazısı sonucu, aynı kutunun karekodundaki SKT ile karşılaştırılır. Kutu bazında ayrıntılı tablo `sonuclar.md` dosyasındadır.
+Gerçek ilaç kutuları fotoğraflanıp `degerlendirme.py` ile ölçüldü. Karekod 7 kutuda, SKT yazısı fotoğrafı olan 6 kutuda denendi. SKT yazısı sonucu, aynı kutunun karekodundaki SKT ile karşılaştırılır. Kutu bazında ayrıntılı tablo `sonuclar.md` dosyasındadır ve demo sayfasının **Test sonuçları** bölümünde de görülebilir.
 
 | Yöntem | Sonuç |
 |---|---|
@@ -94,6 +116,8 @@ Tarayıcıda `http://127.0.0.1:8000/demo` adresi demo sayfasını, `http://127.0
 | `GET /demo` | Demo sayfasını açar |
 | `POST /karekod` | Karekod fotoğrafını okur. Dönen: durum, gtin, ad, skt, parti |
 | `POST /skt` | SKT yazısı fotoğrafını okur. Dönen: durum, skt, yontemler |
+| `POST /karekod-detay` | Karekodu okurken denenen her yöntemin sonucunu ve görüntüsünü döndürür (demo sayfasının İşlem adımları bölümü kullanır) |
+| `POST /skt-detay` | SKT yazısını okurken her yöntemin görüntüsünü, OCR metnini ve bulduğu tarihi döndürür (demo sayfası kullanır) |
 | `GET /ilac-adi/{gtin}` | Ürün numarasına göre ilaç adını döndürür (canlı taramada kullanılır). Dönen: durum, ad |
 | `POST /ilac-adi` | Tabloda olmayan ilacın adını kaydeder (gtin, ad) |
 
@@ -102,7 +126,7 @@ Tarayıcıda `http://127.0.0.1:8000/demo` adresi demo sayfasını, `http://127.0
 - `sunucu.py`: FastAPI sunucusu
 - `okuyucu.py`: karekod okuma ve kontroller
 - `skt_ocr.py`: SKT yazısı okuma ve oylama
-- `demo.html`: tarayıcıda açılan demo sayfası
+- `demo.html`: tarayıcıda açılan demo sayfası (Oku, İşlem adımları, Test sonuçları, Nasıl çalışır)
 - `ilaclar.csv`: ürün numarası ve ilaç adı tablosu (kullanıldıkça öğrenir)
 - `degerlendirme.py`: test fotoğraflarıyla başarı ölçümü, sonucu `sonuclar.md` dosyasına yazar
 - `fotolar/`: test fotoğrafları (ilaç kutuları)
