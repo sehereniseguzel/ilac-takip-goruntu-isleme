@@ -7,16 +7,22 @@
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: #F6F8F1; color: #1B2418; font-family: "Segoe UI", system-ui, sans-serif; }
-.kap { max-width: 640px; margin: 0 auto; min-height: 100vh; }
+.kap { max-width: 1100px; margin: 0 auto; min-height: 100vh; }
 .ust { background: linear-gradient(135deg, #6B8A58, #587748); color: #fff; padding: 22px 24px 56px; }
 .marka { display: flex; align-items: center; gap: 12px; }
 .logo { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; }
 .marka b { font-size: 17px; display: block; }
 .marka span { font-size: 12px; color: #E3ECD8; }
-h1 { font-size: 24px; margin: 20px 0 4px; font-weight: 600; }
+h1 { font-size: 24px; margin: 18px 0 4px; font-weight: 600; }
 .alt { font-size: 14px; color: #E3ECD8; margin: 0; }
+.menu { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.menu-dugme { padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55); background: transparent; color: #fff; font-size: 14px; cursor: pointer; font-family: inherit; }
+.menu-dugme.aktif { background: #fff; color: #2F4A1F; font-weight: 600; }
 .icerik { padding: 0 18px 28px; margin-top: -34px; }
 .kart { background: #fff; border: 1px solid #DEE5D3; border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+.kart h2 { font-size: 17px; margin: 0 0 8px; font-weight: 600; }
+.kart p { margin: 6px 0; font-size: 14px; line-height: 1.55; }
+.kart ul, .kart ol { margin: 6px 0; padding-left: 20px; font-size: 14px; line-height: 1.6; }
 .sekmeler { display: flex; gap: 8px; margin-bottom: 14px; }
 .sekme { flex: 1; padding: 11px; border-radius: 12px; border: 1px solid #557F3B; background: #fff; color: #557F3B; font-size: 15px; cursor: pointer; font-family: inherit; }
 .sekme.aktif { background: #557F3B; color: #fff; font-weight: 600; }
@@ -29,10 +35,11 @@ h1 { font-size: 24px; margin: 20px 0 4px; font-weight: 600; }
 .baslik-satir { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .etiket { font-size: 12px; color: #5C6857; }
 .buyuk { font-size: 20px; font-weight: 600; }
-.rozet { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.rozet { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; display: inline-block; }
 .yesil { background: #D6F5E1; color: #0B6B37; }
 .sari { background: #FFF1D6; color: #7A4A00; }
 .kirmizi { background: #FFE4E1; color: #8A1F14; }
+.gri-r { background: #ECEFE7; color: #4A5445; }
 .bilgi { display: flex; gap: 28px; margin-top: 14px; flex-wrap: wrap; }
 .bilgi div div:last-child { font-size: 16px; }
 .kutu { border-radius: 12px; padding: 11px 13px; margin-top: 14px; font-size: 14px; }
@@ -40,11 +47,28 @@ h1 { font-size: 24px; margin: 20px 0 4px; font-weight: 600; }
 .kutu.yesil-k { background: #EAF1DC; }
 .kutu.kirmizi-k { background: #FFE4E1; border: 1px solid #F4B2AA; color: #8A1F14; }
 .kutu.sari-k { background: #FFF1D6; border: 1px solid #F5D08A; color: #7A4A00; }
-.yontemler { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
-.yontem { background: #EAF1DC; color: #2F4A1F; border-radius: 8px; padding: 5px 10px; font-size: 13px; }
 details { margin-top: 12px; }
 summary { cursor: pointer; color: #5C6857; font-size: 13px; }
 pre { background: #F6F8F1; border: 1px solid #DEE5D3; border-radius: 10px; padding: 10px; font-size: 12px; overflow-x: auto; }
+.tablo-kap { overflow-x: auto; }
+table.tablo { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tablo th { text-align: left; font-size: 12px; color: #5C6857; font-weight: 600; padding: 8px 10px; border-bottom: 1px solid #DEE5D3; white-space: nowrap; }
+.tablo td { padding: 10px; border-bottom: 1px solid #EEF2E6; white-space: nowrap; }
+.tablo tr:last-child td { border-bottom: none; }
+.metrikler { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.metrik { background: #fff; border: 1px solid #DEE5D3; border-radius: 16px; padding: 14px; }
+.metrik-sayi { font-size: 28px; font-weight: 600; color: #2F4A1F; margin-top: 2px; }
+.adim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 12px; margin-top: 4px; }
+.adim-grid.cok { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.adim-kart { background: #fff; border: 1px solid #DEE5D3; border-radius: 16px; padding: 12px; }
+.adim-baslik { font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.adim-kart img { width: 100%; max-height: 300px; object-fit: contain; background: #F6F8F1; border-radius: 10px; border: 1px solid #DEE5D3; display: block; margin-bottom: 8px; }
+.metin { font-family: Consolas, monospace; font-size: 12px; background: #F6F8F1; border-radius: 8px; padding: 6px 8px; word-break: break-all; margin: 4px 0 8px; }
+.akis { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; margin-top: 8px; }
+.akis-kutu { flex: 1; min-width: 150px; background: #EAF1DC; border-radius: 12px; padding: 12px; font-size: 14px; }
+.akis-kutu b { display: block; margin-bottom: 4px; }
+.ok { align-self: center; color: #557F3B; font-size: 20px; }
+.vurgu { background: #EAF1DC; border-radius: 12px; padding: 12px 14px; font-size: 14px; margin: 8px 0; }
 </style>
 </head>
 <body>
@@ -56,28 +80,148 @@ pre { background: #F6F8F1; border: 1px solid #DEE5D3; border-radius: 10px; paddi
       </div>
       <div><b>İlaç Takip</b><span>Görüntü işleme servisi · demo</span></div>
     </div>
-    <h1>Fotoğraftan ilaç bilgisi oku</h1>
-    <p class="alt">Bir fotoğraf seçin ya da kamerayla çekin, sunucu okusun</p>
+    <h1 id="sayfa-baslik">Fotoğraftan ilaç bilgisi oku</h1>
+    <p class="alt" id="sayfa-alt">Bir fotoğraf seçin ya da kamerayla çekin, sunucu okusun</p>
+    <div class="menu">
+      <button class="menu-dugme aktif" id="menu-oku" onclick="sayfaSec('oku')">Oku</button>
+      <button class="menu-dugme" id="menu-adim" onclick="sayfaSec('adim')">İşlem adımları</button>
+      <button class="menu-dugme" id="menu-test" onclick="sayfaSec('test')">Test sonuçları</button>
+      <button class="menu-dugme" id="menu-nasil" onclick="sayfaSec('nasil')">Nasıl çalışır</button>
+    </div>
   </div>
 
   <div class="icerik">
-    <div class="kart">
-      <div class="sekmeler">
-        <button class="sekme aktif" id="sekme-karekod" onclick="modSec('karekod')">Karekod oku</button>
-        <button class="sekme" id="sekme-skt" onclick="modSec('skt')">SKT yazısı oku</button>
+
+    <div id="sayfa-oku">
+      <div class="kart">
+        <div class="sekmeler">
+          <button class="sekme aktif" id="sekme-karekod" onclick="modSec('karekod')">Karekod oku</button>
+          <button class="sekme" id="sekme-skt" onclick="modSec('skt')">SKT yazısı oku</button>
+        </div>
+        <div class="alan" id="alan">
+          <div style="font-size:15px;">Henüz fotoğraf seçilmedi</div>
+          <div class="soluk">Seçilen fotoğrafın önizlemesi burada görünür</div>
+        </div>
+        <input type="file" id="dosya" accept="image/*" style="display:none">
+        <div class="dugmeler">
+          <button class="dugme" onclick="document.getElementById('dosya').click()">Fotoğraf seç</button>
+          <button class="dugme" id="kamDugme" onclick="kamera()">Kamera ile çek</button>
+          <button class="dugme ana" id="okuDugme" onclick="oku()">Oku</button>
+        </div>
       </div>
-      <div class="alan" id="alan">
-        <div style="font-size:15px;">Henüz fotoğraf seçilmedi</div>
-        <div class="soluk">Seçilen fotoğrafın önizlemesi burada görünür</div>
+      <div id="sonuc"></div>
+    </div>
+
+    <div id="sayfa-adim" style="display:none">
+      <div class="kart">
+        <div class="sekmeler">
+          <button class="sekme aktif" id="adim-sekme-skt" onclick="adimModSec('skt')">SKT yazısı adımları</button>
+          <button class="sekme" id="adim-sekme-karekod" onclick="adimModSec('karekod')">Karekod adımları</button>
+        </div>
+        <p id="adim-aciklama">SKT yazısı bir fotoğraftan okunurken fotoğraf dört farklı hâle getirilir ve her hâl ayrı ayrı okunur. Bir SKT yazısı fotoğrafı seçin, sunucunun gerçekten yaptığı adımları sırayla görün.</p>
+        <div class="alan" id="adim-alan" style="margin-top:10px;">
+          <div style="font-size:15px;">Henüz fotoğraf seçilmedi</div>
+          <div class="soluk" id="adim-ipucu">SKT yazısının göründüğü bir fotoğraf seçin</div>
+        </div>
+        <input type="file" id="adim-dosya" accept="image/*" style="display:none">
+        <div class="dugmeler">
+          <button class="dugme" onclick="document.getElementById('adim-dosya').click()">Fotoğraf seç</button>
+          <button class="dugme ana" onclick="adimlariGoster()">Adımları göster</button>
+        </div>
       </div>
-      <input type="file" id="dosya" accept="image/*" style="display:none">
-      <div class="dugmeler">
-        <button class="dugme" onclick="document.getElementById('dosya').click()">Fotoğraf seç</button>
-        <button class="dugme" id="kamDugme" onclick="kamera()">Kamera ile çek</button>
-        <button class="dugme ana" id="okuDugme" onclick="oku()">Oku</button>
+      <div id="adim-sonuc"></div>
+    </div>
+
+    <div id="sayfa-test" style="display:none">
+      <div class="metrikler">
+        <div class="metrik"><div class="etiket">Karekod okuma</div><div class="metrik-sayi">7 / 7</div></div>
+        <div class="metrik"><div class="etiket">SKT yazısı doğru</div><div class="metrik-sayi">4 / 6</div></div>
+        <div class="metrik"><div class="etiket">Güvenle reddedilen</div><div class="metrik-sayi">2</div></div>
+        <div class="metrik"><div class="etiket">Yanlış okuma</div><div class="metrik-sayi">0</div></div>
+      </div>
+      <div class="kart">
+        <h2>Kutu kutu sonuçlar</h2>
+        <div class="tablo-kap">
+          <table class="tablo">
+            <thead><tr><th>Kutu</th><th>İlaç</th><th>Karekod</th><th>Gerçek SKT</th><th>Parti no</th><th>SKT yazısı (OCR)</th><th>Sonuç</th></tr></thead>
+            <tbody>
+              <tr><td>kutu1</td><td>D-Colefor</td><td>Okundu</td><td>07/2028</td><td>26080971</td><td>07/2028</td><td><span class="rozet yesil">Doğru</span></td></tr>
+              <tr><td>kutu2</td><td>Efermag</td><td>Okundu</td><td>05/2029</td><td>26G613</td><td>Okunamadı</td><td><span class="rozet sari">Reddedildi</span></td></tr>
+              <tr><td>kutu3</td><td>Oroferon</td><td>Okundu</td><td>03/2028</td><td>290126027</td><td>03/2028</td><td><span class="rozet yesil">Doğru</span></td></tr>
+              <tr><td>kutu4</td><td>Arveles</td><td>Okundu</td><td>06/2029</td><td>2606362</td><td>06/2029</td><td><span class="rozet yesil">Doğru</span></td></tr>
+              <tr><td>kutu5</td><td>A-ferin Sinüs</td><td>Okundu</td><td>08/2028</td><td>25093156A</td><td>08/2028</td><td><span class="rozet yesil">Doğru</span></td></tr>
+              <tr><td>kutu6</td><td>Dicetel</td><td>Okundu</td><td>11/2027</td><td>2512017</td><td>Okunamadı</td><td><span class="rozet sari">Reddedildi</span></td></tr>
+              <tr><td>kutu7</td><td>Otrivine</td><td>Okundu</td><td>07/2031</td><td>GLB03680</td><td>-</td><td><span class="rozet gri-r">SKT fotoğrafı yok</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="vurgu">Reddedilen iki kutuda (kabartma baskı ve alışılmadık rakam biçimi) sistem yanlış tarih vermek yerine "okunamadı" dedi. İlaç için yanlış tarih göstermek, "okuyamadım" demekten kötüdür.</div>
+        <p class="soluk">Gerçek SKT, aynı kutunun karekodundaki tarihtir. Testi yenilemek için proje klasöründe <b>python degerlendirme.py</b> çalıştırılır, sonuç sonuclar.md dosyasına yazılır.</p>
       </div>
     </div>
-    <div id="sonuc"></div>
+
+    <div id="sayfa-nasil" style="display:none">
+      <div class="kart">
+        <h2>Genel akış</h2>
+        <div class="akis">
+          <div class="akis-kutu"><b>1. Karekod</b>Önce fotoğraftaki karekod okunur: ilaç adı, SKT ve parti numarası.</div>
+          <div class="ok">→</div>
+          <div class="akis-kutu"><b>2. İki seçenek</b>Okunamazsa kullanıcıya sorulur: karekodu yeniden dene ya da SKT yazısını oku.</div>
+          <div class="ok">→</div>
+          <div class="akis-kutu"><b>3. SKT yazısı</b>Dört yöntem oy verir, aynı tarihte uyuşurlarsa tarih alınır.</div>
+          <div class="ok">→</div>
+          <div class="akis-kutu"><b>4. Elle giriş</b>O da okunamazsa kullanıcı yazar, sistem uydurmaz.</div>
+        </div>
+      </div>
+      <div class="kart">
+        <h2>Karekod okuma</h2>
+        <p>Karekod zxing-cpp kütüphanesiyle çözülür. Okuma tek denemeyle bırakılmaz, fotoğraf farklı hâllerde denenir:</p>
+        <ul>
+          <li>Orijinal ve gri tonlamalı hâl</li>
+          <li>Küçültülmüş hâller (0.5, 0.35 ve 0.25 ölçek)</li>
+          <li>Küçük fotoğraflar için büyütülmüş ve Otsu eşiklemeli hâller (2, 3 ve 4 kat)</li>
+          <li>Her denemeye beyaz kenarlık eklenir, çünkü karekodun etrafında boşluk bulunması gerekir</li>
+          <li>Bulunamazsa fotoğraf 2x2 ve 3x3 parçaya bölünüp her parça ayrı taranır</li>
+        </ul>
+        <p>Okunan ürün numarasının son hanesi (GS1 kontrol hanesi) doğrulanır. İlaç adı karekodda yoktur, ürün numarasından yerel tabloyla (ilaclar.csv) bulunur, tabloda yoksa kullanıcı adı yazar ve tablo bunu öğrenir.</p>
+        <p class="soluk">Bu yöntemlerin her birini "İşlem adımları" sayfasındaki Karekod adımları sekmesinde canlı görebilirsiniz.</p>
+      </div>
+      <div class="kart">
+        <h2>SKT yazısı okuma</h2>
+        <ol>
+          <li>Fotoğraf en fazla 1500 piksel genişliğe küçültülür.</li>
+          <li>Dört hâl üretilir: orijinal, gri tonlama, CLAHE (bölgesel kontrast artırma) ve uyarlamalı eşikleme.</li>
+          <li>Her hâl EasyOCR ile (Türkçe ve İngilizce) okunur.</li>
+          <li>Okunan metinden AA/YYYY biçimindeki tarihler ayıklanır. Ay 01-12, yıl 2024-2040 arasında olmalıdır.</li>
+          <li>Yöntemler oy verir ve karar verilir.</li>
+        </ol>
+        <div class="vurgu"><b>Oylama kuralı:</b> En az iki yöntem aynı geçerli tarihi bulmalı ve tek bir kazanan tarih olmalı. Olmazsa sistem "okunamadı" der, tahmin yürütmez.</div>
+      </div>
+      <div class="kart">
+        <h2>Hazır olanlar ve bizim yazdıklarımız</h2>
+        <ul>
+          <li><b>Hazır:</b> EasyOCR (önceden eğitilmiş yazı okuma modeli, biz eğitmedik) ve zxing-cpp (karekod çözücü).</li>
+          <li><b>Bizim yazdığımız:</b> OpenCV ile ön işleme zinciri, çoklu deneme, oylama kuralı, tarih ve ürün numarası doğrulama, ilaç adı öğrenme tablosu, ölçüm betiği.</li>
+        </ul>
+      </div>
+      <div class="kart">
+        <h2>Denenip bırakılanlar</h2>
+        <ul>
+          <li><b>Gürültü azaltma (fastNlMeansDenoising):</b> küçük yazıyı bulanıklaştırdı, OCR sonuçlarını kötüleştirdi.</li>
+          <li><b>Etiketten bölge kırpma:</b> kolay kutularda da sonuçları bozdu.</li>
+          <li><b>Rakam düzeltme kuralı (örn. 4 yerine 1):</b> yanlış tarihi doğru gibi gösterme riski nedeniyle kaldırıldı.</li>
+        </ul>
+      </div>
+      <div class="kart">
+        <h2>Bilinen sınırlamalar</h2>
+        <ul>
+          <li>Kabartma (renksiz) baskı yazı okumada başarısız olabilir.</li>
+          <li>Çok yüksek çözünürlüklü fotoğrafta küçük karekod bazen okunmayabilir, bu durumda SKT yazısı ya da elle giriş kullanılır.</li>
+          <li>Bilgisayar web kameraları düşük çözünürlüklüdür, küçük karekodlar için hazır fotoğraflar daha güvenilirdir.</li>
+        </ul>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -86,12 +230,70 @@ var mod = 'karekod';
 var secilen = null;
 var onizUrl = null;
 var akim = null;
+var adimMod = 'skt';
+var adimDosya = null;
+var adimUrl = null;
+
+var SAYFALAR = ['oku', 'adim', 'test', 'nasil'];
+var BASLIK = {
+  oku: ['Fotoğraftan ilaç bilgisi oku', 'Bir fotoğraf seçin ya da kamerayla çekin, sunucu okusun'],
+  adim: ['Görüntü işleme adımları', 'Fotoğrafın okunmadan önce geçtiği işlemler'],
+  test: ['Test sonuçları', '7 gerçek ilaç kutusuyla ölçüldü'],
+  nasil: ['Nasıl çalışır', 'Yöntemler ve güvenilirlik kuralları']
+};
+var ADIM_ACIKLAMA = {
+  skt: 'SKT yazısı bir fotoğraftan okunurken fotoğraf dört farklı hâle getirilir ve her hâl ayrı ayrı okunur. Bir SKT yazısı fotoğrafı seçin, sunucunun gerçekten yaptığı adımları sırayla görün.',
+  karekod: 'Karekod okunurken sunucu tek denemeyle yetinmez; fotoğrafı farklı hâllere getirip her birinde karekodu arar. Bir karekod fotoğrafı seçin, her yöntemin sonucunu görün. Gerçek akış ilk okumada durur, burada hangi yöntemlerin işe yaradığı görünsün diye hepsi denenir.'
+};
+var ADIM_IPUCU = {
+  skt: 'SKT yazısının göründüğü bir fotoğraf seçin',
+  karekod: 'Karekodun göründüğü bir fotoğraf seçin'
+};
+var YONTEM_ADI = { orijinal: 'Orijinal', gri: 'Gri tonlama', clahe: 'CLAHE (kontrast)', esik: 'Uyarlamalı eşik' };
+var YONTEM_ACIKLAMA = {
+  orijinal: 'Fotoğraf olduğu gibi, en fazla 1500 piksel genişliğe küçültülür.',
+  gri: 'Renk bilgisi atılır, yazı ile zemin arasındaki parlaklık farkı kalır.',
+  clahe: 'Bölgesel kontrast artırılır, soluk ve kabartma yazılar belirginleşir.',
+  esik: 'Her bölge kendi parlaklığına göre siyah ya da beyaza çevrilir, yazının kenarları netleşir.'
+};
+
+function karekodAdi(ad) {
+  var p = String(ad).split('_');
+  if (p[0] === 'orijinal') return 'Orijinal';
+  if (p[0] === 'gri') return 'Gri tonlama';
+  if (p[0] === 'kucuk') return 'Küçültülmüş (x' + p[1] + ')';
+  if (p[0] === 'buyuk') return 'Büyütülmüş (x' + p[1] + ')';
+  if (p[0] === 'otsu') return 'Büyütülmüş + Otsu eşik (x' + p[1] + ')';
+  if (p[0] === 'parca') return 'Parçalara bölme (' + p[1] + 'x' + p[1] + ')';
+  return ad;
+}
+function karekodAciklama(ad) {
+  var p = String(ad).split('_');
+  if (p[0] === 'orijinal') return 'Fotoğraf olduğu gibi denenir. Karekodun etrafına beyaz kenarlık eklenir, çünkü okuyucu karekodun çevresinde boşluk ister.';
+  if (p[0] === 'gri') return 'Renk bilgisi atılır, karekodun siyah-beyaz yapısı kalır.';
+  if (p[0] === 'kucuk') return 'Çok yüksek çözünürlükte karekodun noktaları dağınık kalabilir. Küçültmek okumayı kolaylaştırabilir.';
+  if (p[0] === 'buyuk') return 'Küçük fotoğrafta karekod az piksel kaplar. Büyütmek karekodun hücrelerini belirginleştirir.';
+  if (p[0] === 'otsu') return 'Büyütülmüş görüntü, Otsu yöntemiyle otomatik bulunan bir eşikle siyah-beyaza çevrilir.';
+  if (p[0] === 'parca') return 'Fotoğraf ' + p[1] + 'x' + p[1] + ' parçaya bölünür (parçalar biraz örtüşür), her parça 2 kat büyütülüp ayrı taranır. Yeşil çerçeve karekodun bulunduğu parçadır.';
+  return '';
+}
 
 function el(tag, sinif, metin) {
   var e = document.createElement(tag);
   if (sinif) e.className = sinif;
   if (metin !== undefined && metin !== null) e.textContent = metin;
   return e;
+}
+
+function sayfaSec(s) {
+  if (akim) { kameraKapat(); alanSifirla(); }
+  SAYFALAR.forEach(function (x) {
+    document.getElementById('sayfa-' + x).style.display = (x === s) ? 'block' : 'none';
+    document.getElementById('menu-' + x).className = 'menu-dugme' + (x === s ? ' aktif' : '');
+  });
+  document.getElementById('sayfa-baslik').textContent = BASLIK[s][0];
+  document.getElementById('sayfa-alt').textContent = BASLIK[s][1];
+  window.scrollTo(0, 0);
 }
 
 function alanSifirla() {
@@ -107,6 +309,17 @@ function modSec(m) {
   document.getElementById('dosya').value = '';
   alanSifirla();
   document.getElementById('sonuc').innerHTML = '';
+}
+
+function adimModSec(m) {
+  adimMod = m;
+  document.getElementById('adim-sekme-skt').className = 'sekme' + (m === 'skt' ? ' aktif' : '');
+  document.getElementById('adim-sekme-karekod').className = 'sekme' + (m === 'karekod' ? ' aktif' : '');
+  document.getElementById('adim-aciklama').textContent = ADIM_ACIKLAMA[m];
+  adimDosya = null;
+  document.getElementById('adim-dosya').value = '';
+  document.getElementById('adim-alan').innerHTML = '<div style="font-size:15px;">Henüz fotoğraf seçilmedi</div><div class="soluk">' + ADIM_IPUCU[m] + '</div>';
+  document.getElementById('adim-sonuc').innerHTML = '';
 }
 
 function onizlemeGoster(f) {
@@ -137,8 +350,23 @@ document.getElementById('dosya').addEventListener('change', function (e) {
   onizlemeGoster(f);
 });
 
-function hataKarti(baslik, metin) {
-  var sonuc = document.getElementById('sonuc');
+document.getElementById('adim-dosya').addEventListener('change', function (e) {
+  var f = e.target.files[0];
+  if (!f) return;
+  adimDosya = f;
+  if (adimUrl) URL.revokeObjectURL(adimUrl);
+  adimUrl = URL.createObjectURL(f);
+  var alan = document.getElementById('adim-alan');
+  alan.innerHTML = '';
+  var img = document.createElement('img');
+  img.src = adimUrl;
+  alan.appendChild(img);
+  alan.appendChild(el('div', 'soluk', f.name));
+  document.getElementById('adim-sonuc').innerHTML = '';
+});
+
+function hataKarti(baslik, metin, hedef) {
+  var sonuc = document.getElementById(hedef || 'sonuc');
   sonuc.innerHTML = '';
   var k = el('div', 'kart');
   k.appendChild(kutu('kirmizi-k', baslik, metin));
@@ -220,27 +448,43 @@ function bilgiSatiri(etiket, deger) {
   return d;
 }
 
-function yontemleriYaz(kart, y) {
-  if (!y) return;
-  var liste = [];
-  if (Array.isArray(y)) {
-    y.forEach(function (x) { liste.push(typeof x === 'string' ? x : JSON.stringify(x)); });
-  } else if (typeof y === 'object') {
-    Object.keys(y).forEach(function (k) { liste.push(k + ': ' + (typeof y[k] === 'string' ? y[k] : JSON.stringify(y[k]))); });
-  } else {
-    liste.push(String(y));
-  }
-  if (!liste.length) return;
-  kart.appendChild(el('div', 'etiket', 'Oy veren yöntemler'));
-  var kap = el('div', 'yontemler');
-  liste.forEach(function (x) { kap.appendChild(el('span', 'yontem', x)); });
+function oyTablosu(kart, adimlar, kazanan) {
+  if (!adimlar || !adimlar.length) return;
+  var baslik = el('div', 'etiket', 'Yöntem oyları');
+  baslik.style.marginTop = '14px';
+  kart.appendChild(baslik);
+  var kap = el('div', 'tablo-kap');
+  var t = el('table', 'tablo');
+  var thead = el('thead');
+  var hr = el('tr');
+  ['Yöntem', 'Okuduğu tarih', 'Oy'].forEach(function (b) { hr.appendChild(el('th', null, b)); });
+  thead.appendChild(hr);
+  t.appendChild(thead);
+  var tbody = el('tbody');
+  adimlar.forEach(function (a) {
+    var tr = el('tr');
+    tr.appendChild(el('td', null, YONTEM_ADI[a.ad] || a.ad));
+    tr.appendChild(el('td', null, a.tarihler && a.tarihler.length ? a.tarihler.join(', ') : 'bulunamadı'));
+    var td = el('td');
+    var oy;
+    if (kazanan) {
+      oy = a.tarihler.indexOf(kazanan) >= 0 ? el('span', 'rozet yesil', 'Oy verdi') : el('span', 'rozet gri-r', 'Oy yok');
+    } else {
+      oy = a.tarihler && a.tarihler.length ? el('span', 'rozet sari', 'Aday') : el('span', 'rozet gri-r', 'Bulamadı');
+    }
+    td.appendChild(oy);
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  });
+  t.appendChild(tbody);
+  kap.appendChild(t);
   kart.appendChild(kap);
 }
 
 function hamYaz(kart, s) {
   var d = document.createElement('details');
   d.appendChild(el('summary', null, 'Sunucunun ham cevabı (JSON)'));
-  d.appendChild(el('pre', null, JSON.stringify(s, null, 2)));
+  d.appendChild(el('pre', null, JSON.stringify(s, function (k, v) { return k === 'resim' ? '(resim)' : v; }, 2)));
   kart.appendChild(d);
 }
 
@@ -272,10 +516,10 @@ function karekodGoster(s) {
 
 function sktGoster(s) {
   var kart = el('div', 'kart');
-  var basarili = s.durum === 'okundu' || (s.durum !== 'okunamadi' && s.durum !== 'hata' && s.skt);
+  var basarili = s.durum === 'okundu';
   if (!basarili) {
     kart.appendChild(kutu('kirmizi-k', 'Okunamadı, tahmin yürütülmedi', 'En az iki yöntem aynı geçerli tarihi bulmalı. Bulamazsa sistem uydurmaz.'));
-    yontemleriYaz(kart, s.yontemler);
+    oyTablosu(kart, s.adimlar, null);
     hamYaz(kart, s);
     return kart;
   }
@@ -287,8 +531,8 @@ function sktGoster(s) {
   var r = rozet(s.skt);
   if (r) ust.appendChild(r);
   kart.appendChild(ust);
-  kart.appendChild(kutu('yesil-k', 'SKT yazısı okundu', 'En az iki yöntem aynı tarihi buldu.'));
-  yontemleriYaz(kart, s.yontemler);
+  kart.appendChild(kutu('yesil-k', 'SKT yazısı okundu', (s.yontemler ? s.yontemler.length : 2) + ' yöntem aynı tarihi buldu.'));
+  oyTablosu(kart, s.adimlar, s.skt);
   hamYaz(kart, s);
   return kart;
 }
@@ -314,12 +558,114 @@ async function oku() {
   try {
     var fd = new FormData();
     fd.append('dosya', secilen);
-    var cevap = await fetch('/' + mod, { method: 'POST', body: fd });
+    var yol = mod === 'karekod' ? '/karekod' : '/skt-detay';
+    var cevap = await fetch(yol, { method: 'POST', body: fd });
     var s = await cevap.json();
     sonuc.innerHTML = '';
     sonuc.appendChild(mod === 'karekod' ? karekodGoster(s) : sktGoster(s));
   } catch (e) {
     hataKarti('Sunucuya ulaşılamadı', String(e));
+  }
+}
+
+function sktAdimlariCiz(s, hedef) {
+  var grid = el('div', 'adim-grid');
+  (s.adimlar || []).forEach(function (a, i) {
+    var k = el('div', 'adim-kart');
+    k.appendChild(el('div', 'adim-baslik', (i + 1) + '. ' + (YONTEM_ADI[a.ad] || a.ad)));
+    var img = document.createElement('img');
+    img.src = a.resim;
+    k.appendChild(img);
+    k.appendChild(el('div', 'soluk', YONTEM_ACIKLAMA[a.ad] || ''));
+    var e1 = el('div', 'etiket', 'OCR\u2019ın okuduğu metin');
+    e1.style.marginTop = '8px';
+    k.appendChild(e1);
+    k.appendChild(el('div', 'metin', a.metin ? a.metin : '(metin bulunamadı)'));
+    if (a.tarihler && a.tarihler.length) {
+      k.appendChild(el('span', 'rozet yesil', 'Bulunan tarih: ' + a.tarihler.join(', ')));
+    } else {
+      k.appendChild(el('span', 'rozet gri-r', 'Geçerli tarih bulunamadı'));
+    }
+    grid.appendChild(k);
+  });
+  hedef.appendChild(grid);
+  var karar = el('div', 'kart');
+  karar.style.marginTop = '14px';
+  if (s.durum === 'okundu') {
+    karar.appendChild(kutu('yesil-k', 'Karar: ' + s.skt, (s.yontemler ? s.yontemler.length : 2) + ' yöntem aynı tarihi buldu (' + (s.yontemler || []).map(function (x) { return YONTEM_ADI[x] || x; }).join(', ') + '). Oylama kuralı sağlandı.'));
+  } else {
+    karar.appendChild(kutu('kirmizi-k', 'Karar: okunamadı, tahmin yürütülmedi', 'En az iki yöntem aynı geçerli tarihi bulmalı. Bulamazsa sistem uydurmaz.'));
+  }
+  hedef.appendChild(karar);
+}
+
+function karekodAdimlariCiz(s, hedef) {
+  var grid = el('div', 'adim-grid cok');
+  (s.adimlar || []).forEach(function (a, i) {
+    var k = el('div', 'adim-kart');
+    k.appendChild(el('div', 'adim-baslik', (i + 1) + '. ' + karekodAdi(a.ad)));
+    var img = document.createElement('img');
+    img.src = a.resim;
+    k.appendChild(img);
+    k.appendChild(el('div', 'soluk', karekodAciklama(a.ad)));
+    if (a.bulundu && a.metin) {
+      var e1 = el('div', 'etiket', 'Okunan karekod metni');
+      e1.style.marginTop = '8px';
+      k.appendChild(e1);
+      k.appendChild(el('div', 'metin', a.metin));
+    }
+    var alt = el('div');
+    alt.style.marginTop = '8px';
+    if (a.bulundu) {
+      alt.appendChild(el('span', 'rozet yesil', a.ilk ? 'Karekodu buldu · ilk okuyan' : 'Karekodu buldu'));
+    } else {
+      alt.appendChild(el('span', 'rozet gri-r', 'Bulamadı'));
+    }
+    var sure = el('span', 'soluk', '  ' + a.ms + ' ms');
+    alt.appendChild(sure);
+    k.appendChild(alt);
+    grid.appendChild(k);
+  });
+  hedef.appendChild(grid);
+
+  var karar = el('div', 'kart');
+  karar.style.marginTop = '14px';
+  if (s.durum === 'okundu') {
+    var baslik = 'Karar: ' + (s.ad ? s.ad : 'ilaç adı tabloda yok') + ' · SKT ' + s.skt;
+    var metin = 'Parti no: ' + s.parti + '. İlk okuyan yöntem: ' + karekodAdi(s.ilk_yontem) + '. Ürün numarasının kontrol hanesi ve SKT doğrulandı.';
+    karar.appendChild(kutu('yesil-k', baslik, metin));
+  } else {
+    var neden = s.neden === 'karekod bulunamadi'
+      ? 'Hiçbir yöntem karekod bulamadı. Kullanıcıya SKT yazısını okuma ya da elle giriş seçeneği sunulur.'
+      : 'Karekod okundu ama doğrulamadan geçemedi (' + s.neden + '). Sistem yanlış bilgi vermek yerine reddeder.';
+    karar.appendChild(kutu('kirmizi-k', 'Karar: okunamadı, tahmin yürütülmedi', neden));
+  }
+  hedef.appendChild(karar);
+}
+
+async function adimlariGoster() {
+  var hedef = document.getElementById('adim-sonuc');
+  hedef.innerHTML = '';
+  if (!adimDosya) {
+    var u = el('div', 'kart');
+    u.appendChild(kutu('sari-k', 'Önce bir fotoğraf seçin', ''));
+    hedef.appendChild(u);
+    return;
+  }
+  var bekle = el('div', 'kart');
+  bekle.appendChild(kutu('yesil-k', 'Adımlar çalışıyor...', adimMod === 'skt' ? 'Dört hâl sırayla okunuyor, 10-20 saniye sürebilir.' : 'Tüm yöntemler sırayla deneniyor, birkaç saniye sürebilir.'));
+  hedef.appendChild(bekle);
+  try {
+    var fd = new FormData();
+    fd.append('dosya', adimDosya);
+    var yol = adimMod === 'skt' ? '/skt-detay' : '/karekod-detay';
+    var cevap = await fetch(yol, { method: 'POST', body: fd });
+    var s = await cevap.json();
+    hedef.innerHTML = '';
+    if (adimMod === 'skt') sktAdimlariCiz(s, hedef);
+    else karekodAdimlariCiz(s, hedef);
+  } catch (e) {
+    hataKarti('Sunucuya ulaşılamadı', String(e), 'adim-sonuc');
   }
 }
 </script>
